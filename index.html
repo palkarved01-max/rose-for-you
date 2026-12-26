@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Rose for You</title>
+<style>
+:root{color-scheme:dark;--bg:#160e16;--ink:#f7e8df;--muted:#c5aeb7;--rose:#ee8da1;--line:#50333f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 12%,#37202c 0,transparent 50%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #ffb6c6;outline-offset:4px}
+.shell{max-width:1320px;margin:auto;padding:26px 5vw 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-size:23px;letter-spacing:.01em}.brand svg{width:30px;height:34px;color:var(--rose)}
+.edition,.eyebrow,.small{font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);gap:clamp(30px,5vw,82px);align-items:center;padding:32px 0}
+.art{position:relative;overflow:hidden;border:1px solid #623749;border-radius:22px;background:radial-gradient(ellipse at 50% 33%,#542438 0%,#301625 44%,#1b101b 80%);box-shadow:0 20px 65px #09040955;isolation:isolate}
+.art:before{content:"";position:absolute;inset:12px;border:1px solid #b2788b30;border-radius:14px;pointer-events:none;z-index:2}
+#rose{display:block;width:100%;height:auto;max-height:76vh;min-height:350px}
+.art-caption{position:absolute;left:22px;bottom:20px;color:#caa9b8;font-size:10px;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.letter{padding:10px 0}.eyebrow{color:var(--rose);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";height:1px;width:34px;background:var(--rose)}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(46px,6.2vw,94px);line-height:.99;letter-spacing:-.055em;margin:23px 0 22px}
+h1 em{font-weight:400;color:#f39aad} .intro{font-family:Georgia,serif;font-size:clamp(18px,1.65vw,25px);line-height:1.55;color:#e6cfd4;max-width:490px;margin:0}
+.rule{height:1px;background:var(--line);margin:29px 0 22px}
+.stat{display:flex;align-items:center;gap:16px;margin-bottom:26px}.number{font-family:Georgia,serif;font-size:45px;color:var(--rose);line-height:1}.stat span:last-child{font-size:14px;color:var(--muted);line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border-radius:100px;padding:12px 19px;border:1px solid #785062;background:transparent;color:var(--ink);font-size:14px;font-weight:550;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:#ef9caf;color:#27101a;border-color:#ef9caf}.btn:hover{filter:brightness(1.12)}
+#inspector{margin-top:22px;min-height:60px;color:var(--muted);font-size:13px;line-height:1.5}#inspector strong{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+.petal{transform-box:fill-box;transform-origin:center;animation:unfold .85s both cubic-bezier(.2,.7,.2,1);animation-delay:var(--delay)}@keyframes unfold{from{opacity:0;transform:scale(.88) translateY(9px)}to{opacity:1;transform:scale(1) translateY(0)}}
+[data-lang]{cursor:pointer} [data-lang]:hover{filter:brightness(1.3)}
+dialog{background:#281923;color:var(--ink);border:1px solid #704758;border-radius:20px;width:min(600px,94vw);max-height:85vh;padding:24px;box-shadow:0 20px 80px #0008}dialog::backdrop{background:#100910bb;backdrop-filter:blur(5px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0}.close{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;color:var(--ink);font-size:22px}
+#search{width:100%;margin:18px 0 8px;padding:12px;border-radius:10px;background:#1a1018;color:var(--ink);border:1px solid #704758}
+#list{max-height:53vh;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 3px 4px 0}
+.entry{border:1px solid #50333f;border-radius:10px;padding:11px;text-align:start;background:#32202b;color:var(--ink);overflow-wrap:anywhere}.entry small{display:block;color:var(--rose);font-size:11px;margin-bottom:5px}.entry span{font-family:Georgia,serif;font-size:17px}
+@media(max-width:760px){.shell{padding:18px 18px 22px}header{padding-bottom:15px}.edition{font-size:9px}main{grid-template-columns:1fr;gap:24px;padding:20px 0}.letter{padding:0 4px}h1{font-size:clamp(48px,12vw,72px);margin:15px 0}#rose{max-height:63vh;min-height:0}.rule{margin:20px 0}.stat{margin-bottom:18px}footer{flex-wrap:wrap}.art-caption{font-size:8px;bottom:15px;left:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><svg viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 36V18M16 28Q7 28 5 22Q14 22 16 28M16 31Q24 30 28 24Q20 23 16 31M16 20Q5 19 5 11Q4 5 11 5Q16 0 21 5Q29 5 27 13Q26 20 16 20Z"/><path d="M16 19Q10 13 11 7Q18 8 21 5M16 16Q24 14 24 9M12 7Q15 3 19 8Q20 12 16 13Q12 12 12 7Z"/></svg>Rose Letter</div><div class="edition">A digital keepsake</div></header>
+<main>
+<section class="art" aria-label="A rose drawn with translations of I love you">
+<svg id="rose" viewBox="0 0 560 730" role="img" aria-labelledby="artTitle artDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="artTitle">A rose made of words</title><desc id="artDesc">Curved lines of love in 143 languages form the petals, leaves and stem. Use the language list to explore every translation.</desc>
+<defs>
+<radialGradient id="p0" cx="45%" cy="30%" r="75%"><stop stop-color="#a64062"/><stop offset="1" stop-color="#5e1937"/></radialGradient>
+<radialGradient id="p1" cx="40%" cy="20%" r="85%"><stop stop-color="#d45a79"/><stop offset="1" stop-color="#822543"/></radialGradient>
+<radialGradient id="p2" cx="48%" cy="20%" r="85%"><stop stop-color="#ed7890"/><stop offset="1" stop-color="#a32f52"/></radialGradient>
+<radialGradient id="p3" cx="40%" cy="20%" r="85%"><stop stop-color="#ff9baa"/><stop offset="1" stop-color="#c34565"/></radialGradient>
+<linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#497e67"/><stop offset="1" stop-color="#21493e"/></linearGradient>
+</defs>
+<g id="sky" aria-hidden="true"></g><g id="plant"></g><g id="flower"></g>
+</svg>
+<div class="art-caption">Text illustration · 01</div>
+</section>
+<section class="letter">
+<div class="eyebrow">For my favorite person</div>
+<h1>A rose<br>for <em>you.</em></h1>
+<p class="intro">If I could say “I love you” in every language, I would. Here are 143 ways to begin.</p>
+<div class="rule"></div>
+<div class="stat"><span class="number">143</span><span>languages of love<br>woven into one rose</span></div>
+<div class="actions"><button class="btn primary" id="open">Explore the languages <span aria-hidden="true">↗</span></button><button class="btn" id="replay"><span aria-hidden="true">↻</span> Bloom again</button></div>
+<div id="inspector" aria-live="polite">Tap a petal or leaf to discover a translation.</div>
+</section>
+</main>
+<footer><span>Made with love, in every line.</span><span>143 languages · One rose</span></footer>
+</div>
+<dialog id="dialog"><div class="dialog-head"><h2>Languages of love</h2><button class="close" id="close" aria-label="Close">×</button></div>
+<p style="color:var(--muted);font-size:13px;line-height:1.5">Ways to say “I love you.” Wording can vary by region, relationship and gender.</p>
+<input id="search" type="search" placeholder="Search languages or translations" aria-label="Search languages or translations"><div id="list"></div>
+</dialog>
+<script>
+const languages = [["English", "I love you"], ["Spanish", "Te amo"], ["French", "Je t’aime"], ["German", "Ich liebe dich"], ["Italian", "Ti amo"], ["Portuguese", "Eu te amo"], ["Dutch", "Ik hou van je"], ["Afrikaans", "Ek is lief vir jou"], ["Danish", "Jeg elsker dig"], ["Swedish", "Jag älskar dig"], ["Norwegian", "Jeg elsker deg"], ["Icelandic", "Ég elska þig"], ["Faroese", "Eg elski teg"], ["Finnish", "Rakastan sinua"], ["Estonian", "Ma armastan sind"], ["Latvian", "Es mīlu tevi"], ["Lithuanian", "Aš tave myliu"], ["Polish", "Kocham cię"], ["Czech", "Miluji tě"], ["Slovak", "Ľúbim ťa"], ["Slovenian", "Ljubim te"], ["Croatian", "Volim te"], ["Bosnian", "Volim te"], ["Serbian", "Волим те"], ["Macedonian", "Те сакам"], ["Bulgarian", "Обичам те"], ["Romanian", "Te iubesc"], ["Albanian", "Të dua"], ["Greek", "Σ’ αγαπώ"], ["Hungarian", "Szeretlek"], ["Russian", "Я тебя люблю"], ["Ukrainian", "Я тебе кохаю"], ["Belarusian", "Я цябе кахаю"], ["Irish", "Tá grá agam duit"], ["Scottish Gaelic", "Tha gaol agam ort"], ["Welsh", "Rwy’n dy garu di"], ["Breton", "Me az kar"], ["Cornish", "My a’th kar"], ["Manx", "Ta graih aym ort"], ["Basque", "Maite zaitut"], ["Catalan", "T’estimo"], ["Galician", "Quérote"], ["Occitan", "T’aimi"], ["Corsican", "Ti amu"], ["Latin", "Te amo"], ["Frisian", "Ik hâld fan dy"], ["Luxembourgish", "Ech hunn dech gär"], ["Yiddish", "איך האָב דיך ליב"], ["Hebrew", "אני אוהב אותך"], ["Arabic", "أنا أحبك"], ["Persian", "دوستت دارم"], ["Turkish", "Seni seviyorum"], ["Kurdish (Kurmanji)", "Ez ji te hez dikim"], ["Pashto", "زه له تا سره مینه لرم"], ["Armenian", "Ես քեզ սիրում եմ"], ["Georgian", "მე შენ მიყვარხარ"], ["Azerbaijani", "Mən səni sevirəm"], ["Kazakh", "Мен сені жақсы көремін"], ["Kyrgyz", "Мен сени сүйөм"], ["Uzbek", "Men seni sevaman"], ["Turkmen", "Men seni söýýärin"], ["Tajik", "Ман туро дӯст медорам"], ["Tatar", "Мин сине яратам"], ["Mongolian", "Би чамд хайртай"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Urdu", "میں تم سے محبت کرتا ہوں"], ["Bengali", "আমি তোমাকে ভালোবাসি"], ["Punjabi", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Gujarati", "હું તને પ્રેમ કરું છું"], ["Marathi", "माझं तुझ्यावर प्रेम आहे"], ["Nepali", "म तिमीलाई माया गर्छु"], ["Sinhala", "මම ඔයාට ආදරෙයි"], ["Tamil", "நான் உன்னைக் காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Kannada", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Odia", "ମୁଁ ତୁମକୁ ଭଲ ପାଏ"], ["Sanskrit", "त्वयि स्निह्यामि"], ["Sindhi", "مان توسان پيار ڪريان ٿو"], ["Konkani", "Hanv tukka mog korta"], ["Mandarin Chinese", "我爱你"], ["Cantonese", "我愛你"], ["Japanese", "愛してる"], ["Korean", "사랑해"], ["Vietnamese", "Anh yêu em"], ["Thai", "ผมรักคุณ"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Khmer", "ខ្ញុំស្រឡាញ់អ្នក"], ["Burmese", "မင်းကိုချစ်တယ်"], ["Malay", "Saya cintakan awak"], ["Indonesian", "Aku cinta kamu"], ["Javanese", "Aku tresna karo kowe"], ["Sundanese", "Abdi bogoh ka anjeun"], ["Tagalog", "Mahal kita"], ["Cebuano", "Gihigugma tika"], ["Ilocano", "Ay-ayaten ka"], ["Hiligaynon", "Palangga ko ikaw"], ["Kapampangan", "Kaluguran daka"], ["Bikol", "Namumutan ta ka"], ["Hmong", "Kuv hlub koj"], ["Tibetan", "ང་ཁྱེད་ལ་དགའ་པོ་ཡོད།"], ["Swahili", "Nakupenda"], ["Zulu", "Ngiyakuthanda"], ["Xhosa", "Ndiyakuthanda"], ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"], ["Igbo", "A hụrụ m gị n’anya"], ["Hausa", "Ina son ki"], ["Amharic", "እወድሻለሁ"], ["Somali", "Waan ku jeclahay"], ["Oromo", "Sin jaalladha"], ["Wolof", "Dama la bëgg"], ["Twi", "Me dɔ wo"], ["Ewe", "Melɔ̃ wò"], ["Lingala", "Nalingi yo"], ["Luganda", "Nkwagala"], ["Kikongo", "Mono ke zola nge"], ["Kinyarwanda", "Ndagukunda"], ["Kirundi", "Ndagukunda"], ["Shona", "Ndinokuda"], ["Chichewa", "Ndimakukonda"], ["Sesotho", "Kea u rata"], ["Setswana", "Ke a go rata"], ["Venda", "Ndi a ni funa"], ["itsonga (Tsonga)", "Ndza ku randza"], ["Swati", "Ngiyakutsandza"], ["Malagasy", "Tiako ianao"], ["Tigrinya", "የፍቅረኪ እየ"], ["Luo", "Aheri"], ["Tumbuka", "Nkhukutemwa"], ["Tshiluba", "Ndi mukusua"], ["Haitian Creole", "Mwen renmen ou"], ["Papiamento", "Mi ta stima bo"], ["Guarani", "Rohayhu"], ["Quechua", "Kuyayki"], ["Navajo", "Ayóó anííníshní"], ["Cherokee", "ᎬᎨᏳᎯ"], ["Māori", "Kei te aroha au ki a koe"], ["Hawaiian", "Aloha wau iā ʻoe"], ["Samoan", "Ou te alofa ia te oe"], ["Tongan", "’Oku ou ’ofa ’iate koe"], ["Tahitian", "Ua here vau ia oe"], ["Esperanto", "Mi amas vin"], ["Interlingua", "Io te ama"]];
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('rose'), defs=svg.querySelector('defs');
+const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(parent)parent.appendChild(n);return n};
+let seed=29;function rand(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+const sky=document.getElementById('sky');
+for(let i=0;i<85;i++){let x=18+rand()*524,y=18+rand()*681;el('circle',{cx:x,cy:y,r:rand()*.95+.25,fill:'#efbac9',opacity:.12+rand()*.3},sky)}
+for(const [x,y,r] of [[72,172,5],[476,105,4],[490,350,5],[77,375,3],[415,62,3],[109,585,3]]){
+el('path',{d:`M ${x-r} ${y} Q ${x} ${y} ${x} ${y-r} Q ${x} ${y} ${x+r} ${y} Q ${x} ${y} ${x} ${y+r} Q ${x} ${y} ${x-r} ${y}`,fill:'#f6b6c5',opacity:.65},sky)}
+el('ellipse',{cx:280,cy:299,rx:211,ry:237,fill:'none',stroke:'#bc758e','stroke-width':.7,opacity:.18,'stroke-dasharray':'2 8'},sky);
+let cursor=0,serial=0;
+function phrase(i){return languages[i%languages.length][1]}
+function announce(i){const [name,translation]=languages[i%languages.length];let box=document.getElementById('inspector');box.replaceChildren();let strong=document.createElement('strong');strong.textContent=name+' · ';let b=document.createElement('bdi');b.textContent=translation;box.append(strong,b)}
+// Each shape is filled with text on gently curved paths, clipped to its outline.
+function textShape(d,fill,ink,rows,delay,parent,stroke='#f5a2b1'){
+ const group=el('g',{class:'petal'},parent);group.style.setProperty('--delay',delay+'s');
+ const base=el('path',{d,fill,stroke,'stroke-width':1.15,'stroke-linejoin':'round'},group);
+ const box=base.getBBox(), id='clip'+serial++;
+ const clip=el('clipPath',{id},defs);el('path',{d},clip);
+ const lines=el('g',{'clip-path':`url(#${id})`},group);
+ const step=box.height/(rows+1),size=Math.min(11,Math.max(6.5,step*.77));
+ for(let j=1;j<=rows;j++){
+  let idx=cursor++%languages.length,y=box.y+step*j,x=box.x-18,w=box.width+36,pid='line'+serial++;
+  let bend=Math.min(13,box.height*.07)*Math.sin(j*.43+.5);
+  el('path',{id:pid,d:`M ${x} ${y} Q ${x+w*.5} ${y+bend*2} ${x+w} ${y}`},defs);
+  const t=el('text',{fill:ink,'font-size':size,'font-family':'Georgia, Noto Serif, serif','letter-spacing':.25,'data-lang':idx},lines);
+  const tp=el('textPath',{href:'#'+pid},t);
+  const phraseText=phrase(idx)+'   ·   ';
+  tp.textContent=phraseText.repeat(Math.ceil(w/(Math.max(3,phrase(idx).length*size*.4)))+3);
+  t.addEventListener('click',e=>{e.stopPropagation();announce(idx)});
+ }
+ return group;
+}
+const plant=document.getElementById('plant');
+// The stem follows a curved baseline, with the words running along it.
+const stem='M 284 310 C 277 390 306 448 286 518 S 260 631 277 682';
+el('path',{d:stem,fill:'none',stroke:'#132b28','stroke-width':23,'stroke-linecap':'round'},plant);
+el('path',{d:stem,fill:'none',stroke:'#396653','stroke-width':17,'stroke-linecap':'round'},plant);
+for(let k=0;k<2;k++){
+ let id='stem'+k,idx=cursor++%languages.length;
+ el('path',{id,d:`M ${279+k*7} 312 C ${272+k*7} 390 ${301+k*7} 448 ${281+k*7} 518 S ${255+k*7} 631 ${272+k*7} 682`},defs);
+ let t=el('text',{fill:'#b1d7ad','font-size':7,'font-family':'Georgia, serif','data-lang':idx},plant);
+ el('textPath',{href:'#'+id},t).textContent=(phrase(idx)+' · ').repeat(22);
+ t.addEventListener('click',()=>announce(idx));
+}
+const leaves=[
+'M 287 499 C 250 439 181 426 109 424 C 139 478 208 507 287 499 Z',
+'M 282 558 C 320 493 384 477 451 473 C 421 530 358 563 282 558 Z',
+'M 272 603 C 245 563 202 550 158 550 C 181 588 225 611 272 603 Z'
+];
+leaves.forEach((d,i)=>textShape(d,'url(#leaf)','#c6e4bd',12,.15+i*.12,plant,'#7ba68a'));
+for(const d of ['M 285 499 Q 211 460 112 425','M 283 557 Q 365 512 447 475','M 271 602 Q 216 572 161 551'])
+el('path',{d,stroke:'#a6c9a2','stroke-width':1.3,fill:'none',opacity:.8,'pointer-events':'none'},plant);
+const petals=[
+['M 278 324 C 229 311 151 278 121 214 C 102 171 111 132 135 115 C 163 100 194 125 217 151 C 250 196 273 259 278 324 Z',0,16],
+['M 274 324 C 303 243 340 146 390 119 C 413 104 440 120 446 145 C 463 206 407 286 335 313 Z',0,16],
+['M 194 210 C 169 169 174 118 206 94 C 228 78 248 100 272 99 C 301 73 348 75 365 108 C 390 149 355 218 314 252 Z',1,16],
+['M 260 308 C 189 313 129 275 104 227 C 94 206 95 186 106 181 C 137 192 166 210 197 216 C 235 234 256 266 260 308 Z',1,13],
+['M 276 318 C 313 260 363 218 409 207 C 438 200 453 181 460 173 C 467 217 439 268 398 291 C 356 315 314 325 276 318 Z',1,14],
+['M 267 287 C 216 261 175 218 166 169 C 164 145 176 126 190 119 C 217 128 244 150 268 180 C 294 217 291 250 267 287 Z',2,14],
+['M 274 284 C 291 221 318 168 354 137 C 377 116 400 121 411 136 C 422 171 404 207 375 241 C 348 270 309 286 274 284 Z',2,15],
+['M 258 254 C 222 224 201 179 212 144 C 219 123 237 111 258 113 C 277 112 289 123 300 132 C 324 120 344 130 350 151 C 358 183 327 228 293 249 Z',2,15],
+['M 258 258 C 224 242 200 219 188 192 C 210 199 230 199 254 210 C 277 222 285 239 286 254 Z',3,10],
+['M 265 256 C 293 212 328 190 370 179 C 357 212 329 244 293 260 Z',3,10],
+['M 270 226 C 248 209 234 189 239 166 C 245 146 265 137 284 145 C 306 137 323 154 319 174 C 317 196 293 216 270 226 Z',3,11],
+['M 269 201 C 253 188 253 170 264 159 C 276 150 292 156 297 167 C 303 182 289 193 276 193 C 265 192 261 181 270 176 C 278 171 286 177 282 182',2,8],
+['M 151 269 C 187 282 221 274 249 264 C 281 252 307 258 332 266 C 358 274 386 268 410 250 C 389 286 355 310 312 322 C 271 337 238 329 209 312 C 182 298 163 285 151 269 Z',2,15]
+];
+petals.forEach(([d,c,n],i)=>textShape(d,'url(#p'+c+')',['#e997af','#ffb0bd','#ffd0d4','#ffe2df'][c],n,.08+i*.055,document.getElementById('flower')));
+function replay(){document.querySelectorAll('.petal').forEach(n=>{n.style.animation='none'});void svg.getBoundingClientRect();document.querySelectorAll('.petal').forEach(n=>n.style.animation='')}
+document.getElementById('replay').onclick=replay;
+const dialog=document.getElementById('dialog'),search=document.getElementById('search'),list=document.getElementById('list');
+function renderList(){
+ const q=search.value.trim().toLocaleLowerCase();list.replaceChildren();
+ languages.forEach(([name,translation],i)=>{
+ if(!(name+' '+translation).toLocaleLowerCase().includes(q))return;
+ const b=document.createElement('button');b.className='entry';let small=document.createElement('small');small.textContent=String(i+1).padStart(3,'0')+' · '+name;
+ let s=document.createElement('span');s.dir='auto';s.textContent=translation;b.append(small,s);
+ b.onclick=()=>{announce(i);dialog.close()};list.append(b);
+ });
+ if(!list.children.length){let p=document.createElement('p');p.textContent='No matching languages.';list.append(p)}
+}
+document.getElementById('open').onclick=()=>{search.value='';renderList();dialog.showModal();search.focus()};
+document.getElementById('close').onclick=()=>dialog.close();
+search.addEventListener('input',renderList);
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+</script>
+</body>
+</html>
